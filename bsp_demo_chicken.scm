@@ -45,8 +45,8 @@ void LogBanner(void);
 (define (pointer-null? p) (eq? p #f))
 
 (define (main)
-  (let* ((w 1024) (h 768)
-         (bsp-file "/Users/al/src/bspCrunch/level.bsp"))  ; temporarily absolute
+    (let* ((w 1024) (h 768)
+      (bsp-file "level.bsp"))
     (InitWindow w h "Chicken FFI - BSP Viewer")
     (SetTargetFPS 60)
     (let ((bsp (LoadBSPFile bsp-file)))

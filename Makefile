@@ -1,6 +1,8 @@
 CHICKEN_BIN ?= /Users/al/chicken/bin
 CSC := $(CHICKEN_BIN)/csc
 
+CSC := csc
+
 # Homebrew raylib paths
 RAYLIB_INC := $(shell pkg-config --cflags raylib)
 RAYLIB_LIBS_CHICKEN := $(shell pkg-config --libs raylib)
@@ -44,3 +46,6 @@ bsp-viewer.so: bsp_viewer.scm raylib_helpers.o bsp_wrapper.o bsp.o
 repl: bsp-viewer.so
 	# Start csi from repo root without DYLD overrides (macOS GL issues)
 	unset DYLD_LIBRARY_PATH; $(CHICKEN_BIN)/csi
+
+clean:
+	rm -f *.o bsp_demo_chicken bsp-viewer.so
